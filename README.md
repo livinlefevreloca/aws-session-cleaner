@@ -1,5 +1,7 @@
 # AWS Session Cleaner
 
+## NOTE: The extension was entirely written with claude code. I have not thourghly read through the code though I have used extensively in my day to day.
+
 A browser extension for Firefox and Chrome that automatically detects and closes AWS console tabs with expired sessions.
 
 ## Problem
