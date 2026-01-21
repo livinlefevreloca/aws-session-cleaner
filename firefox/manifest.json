@@ -1,0 +1,42 @@
+{
+  "manifest_version": 2,
+  "name": "AWS Session Cleaner",
+  "version": "1.7.0",
+  "description": "Automatically closes AWS console tabs with expired sessions",
+  "icons": {
+    "48": "icon.png",
+    "96": "icon.png"
+  },
+  "permissions": [
+    "tabs",
+    "webNavigation",
+    "storage",
+    "alarms",
+    "notifications",
+    "*://console.aws.amazon.com/*",
+    "*://*.console.aws.amazon.com/*",
+    "*://*.awsapps.com/*",
+    "*://*.amazonaws.com/*",
+    "*://*.signin.aws.amazon.com/*"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://console.aws.amazon.com/*",
+        "*://*.console.aws.amazon.com/*",
+        "*://*.amazonaws.com/*",
+        "*://*.signin.aws.amazon.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  }
+}

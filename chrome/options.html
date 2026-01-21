@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AWS Session Cleaner Settings</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 20px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #232f3e;
+    }
+
+    .setting {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .setting:last-child {
+      border-bottom: none;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #16191f;
+    }
+
+    input[type="number"] {
+      width: 80px;
+      padding: 6px 10px;
+      border: 1px solid #d5dbdb;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 8px;
+      width: 16px;
+      height: 16px;
+      vertical-align: middle;
+    }
+
+    .checkbox-label {
+      display: inline;
+      font-weight: normal;
+      vertical-align: middle;
+    }
+
+    .description {
+      font-size: 13px;
+      color: #687078;
+      margin-top: 4px;
+    }
+
+    .save-status {
+      margin-top: 20px;
+      padding: 10px;
+      background: #d4edda;
+      color: #155724;
+      border-radius: 4px;
+      display: none;
+    }
+
+    button {
+      background: #ff9900;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #ec7211;
+    }
+  </style>
+</head>
+<body>
+  <h1>AWS Session Cleaner Settings</h1>
+
+  <div class="setting">
+    <label for="sweepInterval">Sweep Interval (minutes)</label>
+    <input type="number" id="sweepInterval" min="1" max="60" value="5">
+    <div class="description">How often to check all AWS tabs for expired sessions</div>
+  </div>
+
+  <div class="setting">
+    <label>
+      <input type="checkbox" id="autoClose" checked>
+      <span class="checkbox-label">Automatically close expired tabs</span>
+    </label>
+    <div class="description">When disabled, expired tabs will be detected but not closed</div>
+  </div>
+
+  <div class="setting">
+    <label>
+      <input type="checkbox" id="showNotifications" checked>
+      <span class="checkbox-label">Show notifications</span>
+    </label>
+    <div class="description">Display a notification when tabs are closed</div>
+  </div>
+
+  <div class="setting">
+    <label>
+      <input type="checkbox" id="logActivity" checked>
+      <span class="checkbox-label">Log activity to console</span>
+    </label>
+    <div class="description">Log extension activity to the browser console (for debugging)</div>
+  </div>
+
+  <button id="save">Save Settings</button>
+
+  <div class="save-status" id="saveStatus">
+    Settings saved successfully!
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
